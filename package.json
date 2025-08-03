@@ -1,0 +1,30 @@
+{
+  "name": "website-idea-generator",
+  "version": "1.0.0",
+  "description": "AI-powered website idea generator with Next.js, NestJS, and MongoDB",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run start:dev",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "build": "cd frontend && npm run build && cd ../backend && npm run build",
+    "setup": "bash scripts/setup.sh",
+    "setup:windows": "scripts\\setup.bat",
+    "clean-install": "bash scripts/clean-install.sh",
+    "clean-install:windows": "scripts\\clean-install.bat",
+    "test-mongodb": "node scripts/test-mongodb.js",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "dependencies": {
+    "mongodb": "^6.18.0"
+  }
+}
